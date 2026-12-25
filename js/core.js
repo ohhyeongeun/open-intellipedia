@@ -1,0 +1,13 @@
+export const CATEGORIES=["정치·외교","경제·금융","과학·기술","군사·안보(공개)","지역·지리","인물·조직","사건·연표","방법론·출처검증"];
+export const CONFIDENCE=["확인됨","높음","보통","낮음","미확인"];
+export const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+export const safeUrl=u=>{try{const x=new URL(u);return["http:","https:"].includes(x.protocol)?x.href:"#"}catch{return"#"}};
+export function validateArticle(a){const e=[];if(!a.title?.trim())e.push("title");if(!CATEGORIES.includes(a.category))e.push("category");if(!a.body?.trim())e.push("body");if(!CONFIDENCE.includes(a.confidence))e.push("confidence");if(!Array.isArray(a.sources)||!a.sources.length||a.sources.some(s=>safeUrl(s.url)==="#"))e.push("sources");if(/기밀|classified|top secret/i.test(a.body)&&!/기밀 아님|not classified/i.test(a.body))e.push("classified-warning");return e}
+export function searchArticles(list,q="",cat="전체"){q=q.trim().toLowerCase();return list.filter(a=>(cat==="전체"||a.category===cat)&&(!q||[a.title,a.summary,a.body,a.category,...(a.tags||[])].join(" ").toLowerCase().includes(q)))}
+export function revise(article,changes,author="익명"){const next={...article,...changes,updatedAt:new Date().toISOString(),version:(article.version||1)+1};next.history=[...(article.history||[]),{version:article.version||1,title:article.title,body:article.body,author,at:next.updatedAt,note:changes.note||"편집"}];return next}
+export function moderate(item,action){if(!["approve","reject","flag"].includes(action))throw Error("bad action");return{...item,status:action==="approve"?"게시됨":action==="reject"?"반려됨":"검토중"}}
+export const seed=[
+{id:"osint",title:"공개출처정보(OSINT) 검증 원칙",category:"방법론·출처검증",summary:"공개 정보만 수집하고 출처·시점·신뢰도를 분리해 기록한다.",body:"## 원칙\n- 공개 자료만 사용한다.\n- 원출처와 2차 인용을 구분한다.\n- 사실, 추정, 의견을 분리한다.\n- 게시 전 개인정보와 비공개 정보를 제거한다.",tags:["OSINT","검증"],confidence:"확인됨",status:"게시됨",version:1,history:[],discussion:[{author:"편집자",text:"출처 없는 주장은 미확인으로 표시합시다.",at:"2026-12-25"}],sources:[{title:"NATO OSINT Handbook (public)",url:"https://www.nato.int/"}]},
+{id:"intellipedia",title:"Intellipedia와 협업형 정보 위키",category:"인물·조직",summary:"미 정보공동체가 내부 협업용으로 운영했던 위키 모델을 공개 정보용으로 재해석한다.",body:"Intellipedia는 기관 간 지식 공유를 위한 내부 위키였다. 이 사이트는 그 협업 구조만 차용하며, 기밀·비공개 정보는 다루지 않는다.",tags:["위키","협업"],confidence:"높음",status:"게시됨",version:1,history:[],discussion:[],sources:[{title:"ODNI",url:"https://www.odni.gov/"}]},
+{id:"satellite",title:"공개 위성영상 판독 체크리스트",category:"과학·기술",summary:"촬영 시각, 해상도, 그림자, 변화 탐지를 확인한다.",body:"- 센서와 촬영 시각 확인\n- 동일 지점의 시계열 비교\n- 구름·그림자·계절 효과 배제\n- 결론에 불확실성 명시",tags:["위성","지리공간"],confidence:"보통",status:"게시됨",version:1,history:[],discussion:[],sources:[{title:"Copernicus",url:"https://www.copernicus.eu/en"}]}
+];

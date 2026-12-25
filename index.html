@@ -1,0 +1,10 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+<title>Open Intellipedia — 공개정보 커뮤니티 위키</title><link rel="stylesheet" href="style.css"></head>
+<body><header><h1>🌐 Open Intellipedia</h1><p data-i="tag">전 세계 공개정보를 출처·신뢰도와 함께 취합하는 커뮤니티 위키</p>
+<div class="warn">⚠️ 공개/OSINT 정보 전용 · 기밀·비공개·개인정보 게시 금지</div>
+<nav><button data-view="home">문서</button><button data-view="new">새 문서</button><button data-view="mod">검토·관리</button>
+<select id="lang"><option value="ko">한국어</option><option value="en">English</option><option value="zh">中文</option></select></nav></header>
+<main><section id="toolbar"><input id="q" placeholder="검색: 제목, 태그, 본문"><select id="cat"></select><button id="export">JSON 내보내기</button><label class="file">가져오기<input id="import" type="file" accept=".json" hidden></label></section>
+<section id="app"></section></main><footer>Local-first prototype · 데이터는 브라우저 localStorage에 저장 · CC BY 4.0 권장</footer>
+<script type="module" src="js/app.js"></script></body></html>
